@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SelectEquip — Equipment Models by Region</title>
+<style>
+  :root{
+    --navy:#13294b; --navy2:#0d1d36; --orange:#f0883e; --orange-d:#d9702a;
+    --ink:#1c2733; --muted:#5d6b7a; --line:#e4e9f0; --bg:#f5f7fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--orange-d);text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:54px 0 46px}
+  .hero .tag{display:inline-block;background:rgba(240,136,62,.16);color:var(--orange);
+    font-size:13px;font-weight:600;padding:6px 14px;border-radius:30px;margin-bottom:18px;letter-spacing:.4px}
+  .hero h1{font-size:34px;line-height:1.2;margin-bottom:14px;font-weight:800}
+  .hero p{color:#c7d2e2;max-width:760px;font-size:16px}
+  .hero .mini{margin-top:22px;display:flex;gap:26px;flex-wrap:wrap}
+  .hero .mini div b{display:block;font-size:24px;color:#fff}
+  .hero .mini div span{font-size:12px;color:#9fb0c8}
+  section{padding:40px 0}
+  h2{font-size:25px;color:var(--navy);margin-bottom:6px;font-weight:800}
+  h3{font-size:18px;color:var(--navy);margin:26px 0 10px;font-weight:700}
+  .lead{color:var(--muted);margin-bottom:20px;max-width:820px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(19,41,75,.04)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600;font-size:13px;letter-spacing:.3px}
+  tr:nth-child(even) td{background:#fafbfd}
+  td b{color:var(--navy)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin:2px 3px 2px 0}
+  .p-na{background:#eef3fb;color:#2356a8}
+  .p-eu{background:#eafaf0;color:#1f7a44}
+  .p-me{background:#fff3e6;color:#b9611a}
+  .p-asia{background:#f2ecfb;color:#6a3bb0}
+  .p-cn{background:#fde9e9;color:#b03434}
+  .p-af{background:#eef0f2;color:#4a5562}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .note{background:#fff8f1;border-left:4px solid var(--orange);padding:14px 16px;border-radius:8px;
+    font-size:13.5px;color:#7a4a1f;margin:14px 0}
+  .note b{color:#603409}
+  .region-table td:first-child{font-weight:700;color:var(--navy)}
+  footer{background:var(--navy2);color:#9fb0c8;padding:34px 0;font-size:13px;text-align:center}
+  footer .by{color:#fff;font-weight:700;margin-bottom:6px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}.hero h1{font-size:26px}table{font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">● Procurement Reference · SelectEquip Electrical</span>
+    <h1>Equipment Models &amp; Regional Demand Map</h1>
+    <p>Five core product lines — Switchgear, Transformers, Cables, Solar/PV, and Breakers — broken down by the
+       common models on the market and how demand, voltage systems, and certification differ by region.
+       Built as an internal sourcing reference for our senior-engineer procurement team.</p>
+    <div class="mini">
+      <div><b>5</b><span>Product lines</span></div>
+      <div><b>9</b><span>Region / standard blocks</span></div>
+      <div><b>50+</b><span>Model families mapped</span></div>
+      <div><b>2</b><span>Standard families (IEC / NEMA)</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ REGION FRAMEWORK ============ -->
+<section>
+  <div class="wrap">
+    <h2>1 &nbsp; Regional Electrical Framework</h2>
+    <p class="lead">Before matching a model, fix the destination's voltage/frequency and standard family.
+       The world splits into two design philosophies: <b>IEC</b> (performance-based, global) and
+       <b>NEMA/ANSI/UL</b> (North America, design/listing-based). Mixing them — e.g. 480 V/60 Hz gear on a
+       400 V/50 Hz grid — causes transformer saturation, wrong motor speed, and failed compliance audits.</p>
+
+    <div class="card">
+      <table class="region-table">
+        <thead><tr><th>Region / Market</th><th>Voltage · Frequency</th><th>Standard family</th><th>Key certifications</th><th>Procurement notes</th></tr></thead>
+        <tbody>
+          <tr><td>North America (US / CA / MX)</td><td>120/240 V · 277/480 V · 60 Hz</td><td>NEMA / ANSI / IEEE / UL</td><td>UL, cUL, CSA, IEEE 1547</td><td>NEMA enclosures, UL-listed components, NEC wiring.</td></tr>
+          <tr><td>Europe (EU + UK)</td><td>230/400 V · 50 Hz</td><td>IEC / EN</td><td>CE, UKCA, Notified Body</td><td>LVD + EMC directives; EN 50549 for solar grid-tie.</td></tr>
+          <tr><td>Middle East (GCC)</td><td>230/400 V or 11/0.4 kV · 50 Hz</td><td>IEC (GSO-based)</td><td>G-Mark, SASO SABER, UAE ECAS</td><td>High-temp 50 °C rating; bilingual (AR/EN) docs mandatory.</td></tr>
+          <tr><td>China</td><td>220/380 V · 50 Hz</td><td>GB (IEC-aligned)</td><td>CCC (3C)</td><td>Domestic projects; GB 20052 for transformer efficiency.</td></tr>
+          <tr><td>SE Asia</td><td>220–240/380–415 V · 50 Hz (PH 60 Hz)</td><td>IEC</td><td>Local SDO + CE</td><td>Heavy ABC-cable &amp; RMU demand; tropical specs.</td></tr>
+          <tr><td>India</td><td>230/400 V · 50 Hz</td><td>IS / IEC</td><td>BIS, MNRE</td><td>IS 16169 for solar inverters; ISI marks.</td></tr>
+          <tr><td>Australia / NZ</td><td>230/400 V · 50 Hz</td><td>AS/NZS (IEC)</td><td>RCM, CEC Listed</td><td>AS/NZS 4777 for inverters; CEC approved list.</td></tr>
+          <tr><td>Africa</td><td>220–240/380–415 V · 50 Hz</td><td>IEC (varies)</td><td>SONCAP (NG), others</td><td>Ex-French → NF; ex-British → BS; ABC widely used.</td></tr>
+          <tr><td>South America</td><td>127–220 V · 50/60 Hz</td><td>Mixed IEC / NEMA</td><td>INMETRO (BR), NBR</td><td>Brazil split 50/60 Hz; NBR wiring standards.</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>GCC update 2025–2026:</b> G-Mark now covers PV modules, lithium batteries and EV
+        accessories. Saudi Arabia enforces SABER (PCoC + per-shipment SCoC) at customs — no post-arrival fixes
+        since Jan 2025. UAE requires ECAS registration. Plan certification 4–8 weeks ahead.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. SWITCHGEAR ============ -->
+<section style="background:#eef2f7">
+  <div class="wrap">
+    <h2>2 &nbsp; Switchgear &amp; Panels (开关柜 / 配电盘)</h2>
+    <p class="lead">Two parallel worlds: <b>IEC 61439</b> assemblies (Form 1–4b segregation) dominate everywhere
+       except North America, where <b>UL 891 / UL 1558 / ANSI C37.20.x</b> metal-enclosed gear is mandatory.
+       China's GGD/GCK/GCS/MNS are IEC-equivalent and cost-effective for IEC markets.</p>
+
+    <div class="card">
+      <h3>Low-voltage assemblies (≤ 1000 V)</h3>
+      <table>
+        <thead><tr><th>Model family</th><th>Type</th><th>Standard</th><th>Typical spec</th><th>Best-fit regions</th></tr></thead>
+        <tbody>
+          <tr><td><b>GGD</b></td><td>Fixed LV switchgear</td><td>IEC 61439 / GB</td><td>400 V, 50 kA, fixed modules</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>GCK / GCS</b></td><td>Draw-out MCC</td><td>IEC 61439</td><td>400 V, 50–65 kA, withdrawable</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>MNS</b></td><td>Modular draw-out (ABB-type)</td><td>IEC 61439-2</td><td>400 V, up to 70 kA, Form 4b</td><td><span class="pill p-eu">EU</span><span class="pill p-me">ME</span><span class="pill p-asia">SEA</span></td></tr>
+          <tr><td><b>SIVACON S8 / BlokSeT / OKKEN</b></td><td>Branded IEC assemblies</td><td>IEC 61439</td><td>400 V, 50–100 kA, certified</td><td><span class="pill p-eu">EU</span><span class="pill p-me">ME</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>UL 891 Switchboard</b></td><td>LV distribution board</td><td>UL 891</td><td>600 V, 60 Hz, listed</td><td><span class="pill p-na">NA</span></td></tr>
+          <tr><td><b>UL 1558 / ANSI C37.20.1</b></td><td>Metal-enclosed LV PCB gear</td><td>UL / ANSI</td><td>600 V, 60 Hz, high AIC</td><td><span class="pill p-na">NA</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Medium-voltage switchgear (1–40.5 kV)</h3>
+      <table>
+        <thead><tr><th>Model family</th><th>Type</th><th>Standard</th><th>Typical spec</th><th>Best-fit regions</th></tr></thead>
+        <tbody>
+          <tr><td><b>KYN28A-12 / KYN61-40.5</b></td><td>Metal-clad, withdrawable</td><td>IEC 62271-200</td><td>12 / 40.5 kV, 25–31.5 kA</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span><span class="pill p-me">ME</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>XGN15-12 / HXGN</b></td><td>SF6 ring main unit (RMU)</td><td>IEC 62271-105</td><td>12 kV, compact, sealed</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>SafeRing / SafePlus (ABB)</b></td><td>SF6 / GIS RMU</td><td>IEC 62271</td><td>12–24 kV, ring/radial</td><td><span class="pill p-eu">EU</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>8DJH / NXPLUS (Siemens)</b></td><td>GIS MV</td><td>IEC 62271</td><td>12–24 kV, gas-insulated</td><td><span class="pill p-eu">EU</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>ANSI C37.20.2 / C37.20.3</b></td><td>Metal-clad / interrupter</td><td>ANSI / IEEE</td><td>5 / 15 / 27 / 38 kV classes</td><td><span class="pill p-na">NA</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>Procurement tip:</b> For GCC and Africa, pair IEC 62271 metal-clad with a
+        <b>50 °C ambient / tropical coating</b> option and IP54. For North America, do not substitute — UL/ANSI
+        gear is a customs + insurance requirement.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. TRANSFORMERS ============ -->
+<section>
+  <div class="wrap">
+    <h2>3 &nbsp; Transformers (变压器)</h2>
+    <p class="lead">Demand splits by <b>cooling type</b> and <b>voltage class</b>. Oil-immersed rules utility &
+       outdoor distribution; dry-type (cast resin) dominates indoor/commercial in Europe and fire-sensitive sites.
+       North America uses IEEE C57 single/three-phase designs; everyone else uses IEC 60076.</p>
+
+    <div class="card">
+      <h3>Oil-immersed distribution</h3>
+      <table>
+        <thead><tr><th>Model family</th><th>Type</th><th>Standard</th><th>Typical spec</th><th>Best-fit regions</th></tr></thead>
+        <tbody>
+          <tr><td><b>S11 / S13 / S20 / S22</b></td><td>3-phase distribution</td><td>IEC 60076 / GB 20052</td><td>50–2500 kVA, 10/20 kV → 0.4 kV</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>S15 / SBH15 / SB14</b></td><td>Amorphous-core (ultra-efficient)</td><td>IEC 60076</td><td>50–1000 kVA, low no-load loss</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span></td></tr>
+          <tr><td><b>Pole-mounted (IEEE C57.12.20)</b></td><td>Single-phase overhead</td><td>IEEE C57</td><td>10–167 kVA, 25 kV class</td><td><span class="pill p-na">NA</span></td></tr>
+          <tr><td><b>Pad-mounted (IEEE C57.12.34)</b></td><td>Dead-front loop-feed</td><td>IEEE C57</td><td>75–2500 kVA, 15/25 kV</td><td><span class="pill p-na">NA</span></td></tr>
+          <tr><td><b>Substation (IEEE C57.12.00)</b></td><td>3-phase utility</td><td>IEEE C57</td><td>up to 10 MVA, 69 kV</td><td><span class="pill p-na">NA</span></td></tr>
+          <tr><td><b>European 3-phase</b></td><td>Distribution</td><td>IEC 60076</td><td>50–2500 kVA, 10/20/30 kV, Dyn11</td><td><span class="pill p-eu">EU</span><span class="pill p-me">ME</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Dry-type (cast resin &amp; VPI)</h3>
+      <table>
+        <thead><tr><th>Model family</th><th>Type</th><th>Standard</th><th>Typical spec</th><th>Best-fit regions</th></tr></thead>
+        <tbody>
+          <tr><td><b>SCB10 / SCB11 / SCB12 / SCB13 / SCB14</b></td><td>Cast-resin, encapsulated</td><td>IEC 60076-11</td><td>10–2500 kVA, up to 35 kV, F/H class</td><td><span class="pill p-cn">CN</span><span class="pill p-eu">EU</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>SG(B) / VPI</b></td><td>Vacuum-pressure impregnated</td><td>IEC 60076-11</td><td>10–2000 kVA, indoor</td><td><span class="pill p-eu">EU</span><span class="pill p-asia">SEA</span></td></tr>
+          <tr><td><b>ANSI/IEEE C57.12.01 dry</b></td><td>VPI / cast</td><td>IEEE C57</td><td>60 Hz, 600 V secondary</td><td><span class="pill p-na">NA</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>Middle East specific:</b> specify <b>50 °C rise / K-factor</b> (harmonic loading) and
+        anti-condensation heaters for coastal humidity. For mining &amp; solar BESS sites, dry-type is preferred for
+        fire safety.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CABLES ============ -->
+<section style="background:#eef2f7">
+  <div class="wrap">
+    <h2>4 &nbsp; Cables &amp; Wiring (线缆)</h2>
+    <p class="lead">IEC 60502 (XLPE) is the global baseline; North America runs the NEC family (THHN/THWN, XHHW,
+       USE). Armored SWA dominates UK/Commonwealth &amp; Africa; ABC (aerial bundled) is the low-cost overhead
+       choice across SE Asia, Africa and the Middle East.</p>
+
+    <div class="card">
+      <h3>Low &amp; medium-voltage power cables</h3>
+      <table>
+        <thead><tr><th>Model family</th><th>Type</th><th>Standard</th><th>Typical spec</th><th>Best-fit regions</th></tr></thead>
+        <tbody>
+          <tr><td><b>YJV / YJLV</b></td><td>XLPE insulated, PVC jacket</td><td>IEC 60502-1 / GB</td><td>0.6/1 kV, up to 35 kV</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>YJV22 / YJLV22</b></td><td>Steel-tape armored XLPE</td><td>IEC 60502-1</td><td>1–35 kV, direct burial</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>VV / VLV</b></td><td>PVC insulated (economy)</td><td>IEC 60502-1</td><td>0.6/1 kV, indoor</td><td><span class="pill p-cn">CN</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>BV / BVR · RVV</b></td><td>Building wire / flexible cord</td><td>GB / IEC</td><td>300/500 V – 450/750 V</td><td><span class="pill p-cn">CN</span><span class="pill p-asia">SEA</span></td></tr>
+          <tr><td><b>BS 5467 / BS 6724</b></td><td>XLPE SWA (LSZH option)</td><td>BS / IEC</td><td>0.6/1 kV, armored</td><td><span class="pill p-af">AFR</span><span class="pill p-eu">EU</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>ABC (aerial bundled)</b></td><td>Overhead bundled</td><td>IEC 60502-2 / NFC</td><td>1 kV, self-supporting</td><td><span class="pill p-af">AFR</span><span class="pill p-asia">SEA</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>THHN / THWN-2 / XHHW-2 / USE-2</b></td><td>NEC building &amp; MV wire</td><td>NEC Art. 310 / UL</td><td>600 V – 35 kV</td><td><span class="pill p-na">NA</span></td></tr>
+          <tr><td><b>MC / SER cable</b></td><td>Metal-clad / service entrance</td><td>UL</td><td>600 V, armored</td><td><span class="pill p-na">NA</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>Procurement tip:</b> For GCC/export, request <b>LV and HV test reports + flame-retardant
+        (IEC 60332) and LSZH</b> options. North America projects require UL-listed conductors — IEC cable will not
+        pass NEC inspection.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. SOLAR / PV ============ -->
+<section>
+  <div class="wrap">
+    <h2>5 &nbsp; Solar &amp; PV Components (光伏)</h2>
+    <p class="lead">Module tech converges globally (mono PERC → TOPCon/HJT, bifacial), but <b>inverter
+       certification is strictly regional</b>. A CE/IEC inverter is NOT grid-legal in the US without UL 1741 +
+       IEEE 1547; Australia requires CEC listing; India requires MNRE/IS 16169.</p>
+
+    <div class="card">
+      <h3>Modules &amp; inverters by certification region</h3>
+      <table>
+        <thead><tr><th>Component</th><th>Model type</th><th>Safety / grid standard</th><th>Typical spec</th><th>Best-fit regions</th></tr></thead>
+        <tbody>
+          <tr><td>Module</td><td>Mono PERC / TOPCon / HJT, bifacial</td><td>IEC 61215 · IEC 61730 · UL 1703</td><td>400–700 W, 21–23% eff.</td><td><span class="pill p-eu">EU</span><span class="pill p-na">NA</span><span class="pill p-me">ME</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span><span class="pill p-cn">CN</span></td></tr>
+          <tr><td>String inverter</td><td>3–50 kW (resi / C&amp;I)</td><td>IEC 62109 + EN 50549</td><td>97–98.5%, 2–6 MPPT</td><td><span class="pill p-eu">EU</span><span class="pill p-me">ME</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td>String inverter</td><td>UL 1741 + IEEE 1547 (SA)</td><td>UL 1741 · IEEE 1547-2018</td><td>Rule 21 / NY PSC 21-A ready</td><td><span class="pill p-na">NA</span></td></tr>
+          <tr><td>Micro-inverter</td><td>&lt;1 kW per module</td><td>UL 1741 · IEC 62109</td><td>module-level MPPT</td><td><span class="pill p-na">NA</span><span class="pill p-eu">EU</span></td></tr>
+          <tr><td>Central inverter</td><td>&gt;500 kW utility</td><td>IEC 62109 · IEEE 1547</td><td>skid-mounted, MV outlet</td><td><span class="pill p-cn">CN</span><span class="pill p-me">ME</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td>Inverter (AU/NZ)</td><td>AS/NZS 4777 listed</td><td>AS/NZS 4777.2</td><td>CEC approved list</td><td><span class="pill p-asia">AU/NZ</span></td></tr>
+          <tr><td>Inverter (India)</td><td>MNRE compliant</td><td>IS 16169 / IEC 62109</td><td>BIS marked</td><td><span class="pill p-asia">IN</span></td></tr>
+          <tr><td>Mounting</td><td>Rail / tracker (1/2-axis)</td><td>Local structural code</td><td>aluminium / galvanized</td><td><span class="pill p-eu">EU</span><span class="pill p-na">NA</span><span class="pill p-me">ME</span><span class="pill p-af">AFR</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>Compliance reality:</b> even a fully certified inverter can be rejected if the
+        <b>firmware version</b> differs from the tested unit, or it is not on the local utility's approved list.
+        Always request the cert report number (e.g. UL File E####) and confirm model+firmware before PO.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. BREAKERS ============ -->
+<section style="background:#eef2f7">
+  <div class="wrap">
+    <h2>6 &nbsp; Breakers &amp; LV Parts (断路器 / 低压元器件)</h2>
+    <p class="lead">The starkest IEC-vs-UL split. IEC 60898/60947 devices (DZ47, NSX, Tmax, MasterPact) serve
+       global IEC markets; <b>UL 489</b> breakers are mandatory in North America and are NOT interchangeable with
+       IEC types on the same frame.</p>
+
+    <div class="card">
+      <h3>Breakers, contactors &amp; protection</h3>
+      <table>
+        <thead><tr><th>Model family</th><th>Type</th><th>Standard</th><th>Typical spec</th><th>Best-fit regions</th></tr></thead>
+        <tbody>
+          <tr><td><b>DZ47 / iC65 (Acti9) / S200</b></td><td>Miniature (MCB)</td><td>IEC 60898-1</td><td>1–63 A, 6/10 kA, B/C/D curve</td><td><span class="pill p-cn">CN</span><span class="pill p-eu">EU</span><span class="pill p-asia">SEA</span><span class="pill p-me">ME</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>UL 489 type (QO / CH / BR)</b></td><td>Miniature (MCB)</td><td>UL 489</td><td>1–125 A, listed</td><td><span class="pill p-na">NA</span></td></tr>
+          <tr><td><b>CM1 / CWM1 / NSX / Tmax / 3VA</b></td><td>Molded-case (MCCB)</td><td>IEC 60947-2 / UL 489</td><td>16–1600 A, 25–100 kA</td><td><span class="pill p-cn">CN</span><span class="pill p-eu">EU</span><span class="pill p-me">ME</span><span class="pill p-af">AFR</span><span class="pill p-na">NA*</span></td></tr>
+          <tr><td><b>DW45 / CW1 / MasterPact / Emax / 3WL</b></td><td>Air (ACB)</td><td>IEC 60947-2</td><td>630–6300 A, 65–150 kA</td><td><span class="pill p-cn">CN</span><span class="pill p-eu">EU</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>iID / Vigi (RCD/RCBO)</b></td><td>Residual-current</td><td>IEC 61009 / 62423</td><td>10–100 mA, A/AC type</td><td><span class="pill p-eu">EU</span><span class="pill p-asia">SEA</span><span class="pill p-me">ME</span></td></tr>
+          <tr><td><b>CJX2 / LC1 / AF / 3RT</b></td><td>Contactor</td><td>IEC 60947-4-1</td><td>9–630 A AC3</td><td><span class="pill p-cn">CN</span><span class="pill p-eu">EU</span><span class="pill p-asia">SEA</span><span class="pill p-af">AFR</span></td></tr>
+          <tr><td><b>SPD (IEC 61643)</b></td><td>Surge protective device</td><td>IEC 61643-11</td><td>Type 1/2, 20–120 kA</td><td><span class="pill p-eu">EU</span><span class="pill p-me">ME</span><span class="pill p-asia">SEA</span><span class="pill p-cn">CN</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>*North America:</b> MCCB/ACB must carry <b>UL 489 / UL 1066</b> listing — use the
+        manufacturer's UL-listed series, not the IEC-only export version. Curve and trip codes also differ
+        (thermal-magnetic vs hydraulic-magnetic).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMAGE / VIDEO NOTE ============ -->
+<section>
+  <div class="wrap">
+    <h2>7 &nbsp; On Product Images &amp; Videos</h2>
+    <p class="lead">Regarding downloading model photos/videos from Made-in-China and Alibaba: we do not bulk-copy
+       supplier media onto this site. Those images and videos are <b>copyrighted by the manufacturers</b> and their
+       reuse on a commercial site infringes both copyright and the platforms' terms of service. A compliant, and
+       frankly more effective, sourcing workflow is below.</p>
+    <div class="card">
+      <h3>Compliant alternatives we can build</h3>
+      <table>
+        <thead><tr><th>Option</th><th>What it is</th><th>Why it works</th></tr></thead>
+        <tbody>
+          <tr><td><b>A · Link-out catalog</b></td><td>Each model links to its Made-in-China / Alibaba source page (reference, not rehosted media).</td><td>Legal, always current pricing/stock, builds supplier trust.</td></tr>
+          <tr><td><b>B · Authorized media kit</b></td><td>We draft a template you send to factories requesting licensed photos/videos + spec sheets.</td><td>You get usable, permission-granted assets for your own site.</td></tr>
+          <tr><td><b>C · CC-licensed photos</b></td><td>Continue using the 7 real Wikimedia photos already on the site (CC/PD, correctly credited).</td><td>Zero copyright risk, already deployed and loading fast.</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><b>Recommendation:</b> pick <b>A + B</b>. A link-out catalog lets buyers verify the exact
+        model at source, and an authorized media kit gives you clean assets once a supplier is selected. Tell us
+        which to proceed with and we'll build it.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="by">Zhanying.W · Team Lead — Senior Electrical Engineer</div>
+  SelectEquip Electrical — Selected Electrical Equipment, Delivered.<br/>
+  Internal procurement reference · Sourced standards: IEC, IEEE, UL, ANSI, GB, AS/NZS, GSO/SASO/ECAS.
+</footer>
+
+</body>
+</html>

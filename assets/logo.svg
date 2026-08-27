@@ -1,0 +1,11 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SelectEquip Electrical logo">
+  <!-- navy rounded badge -->
+  <rect width="240" height="240" rx="52" fill="#13294b"/>
+  <!-- subtle inner ring -->
+  <rect x="14" y="14" width="212" height="212" rx="42" fill="none" stroke="#f0883e" stroke-opacity="0.35" stroke-width="3"/>
+  <!-- SE monogram -->
+  <text x="116" y="152" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-6">SE</text>
+  <!-- verified / selected badge -->
+  <circle cx="188" cy="186" r="34" fill="#f0883e"/>
+  <path d="M173 187 l10 11 l19 -24" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

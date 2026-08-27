@@ -1,0 +1,21 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit breakers and LV components">
+  <rect width="600" height="400" fill="#eef2f7"/>
+  <g fill="#ffffff" stroke="#13294b" stroke-width="4">
+    <rect x="120" y="120" width="90" height="160" rx="10"/>
+    <rect x="230" y="120" width="90" height="160" rx="10"/>
+    <rect x="340" y="120" width="90" height="160" rx="10"/>
+    <rect x="450" y="120" width="90" height="160" rx="10"/>
+  </g>
+  <g stroke="#f0883e" stroke-width="8" stroke-linecap="round">
+    <line x1="165" y1="150" x2="165" y2="180"/>
+    <line x1="275" y1="150" x2="275" y2="180"/>
+    <line x1="385" y1="150" x2="385" y2="180"/>
+    <line x1="495" y1="150" x2="495" y2="180"/>
+  </g>
+  <g fill="#13294b">
+    <rect x="140" y="210" width="50" height="40" rx="4"/>
+    <rect x="250" y="210" width="50" height="40" rx="4"/>
+    <rect x="360" y="210" width="50" height="40" rx="4"/>
+    <rect x="470" y="210" width="50" height="40" rx="4"/>
+  </g>
+</svg>

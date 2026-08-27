@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transformers">
+  <rect width="600" height="400" fill="#eef2f7"/>
+  <rect x="170" y="150" width="260" height="190" rx="14" fill="#ffffff" stroke="#13294b" stroke-width="5"/>
+  <g stroke="#13294b" stroke-width="3">
+    <line x1="195" y1="165" x2="195" y2="325"/>
+    <line x1="225" y1="165" x2="225" y2="325"/>
+    <line x1="375" y1="165" x2="375" y2="325"/>
+    <line x1="405" y1="165" x2="405" y2="325"/>
+  </g>
+  <g fill="#13294b">
+    <rect x="240" y="80" width="34" height="70" rx="8"/>
+    <rect x="326" y="80" width="34" height="70" rx="8"/>
+  </g>
+  <circle cx="257" cy="78" r="14" fill="#f0883e"/>
+  <circle cx="343" cy="78" r="14" fill="#f0883e"/>
+  <rect x="150" y="340" width="300" height="14" rx="4" fill="#13294b" opacity="0.15"/>
+</svg>

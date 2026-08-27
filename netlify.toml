@@ -1,0 +1,4 @@
+# SelectEquip Electrical — static site config for Netlify
+[build]
+  publish = "."
+  command = ""

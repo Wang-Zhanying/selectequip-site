@@ -1,0 +1,11 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cables and wiring">
+  <rect width="600" height="400" fill="#eef2f7"/>
+  <g fill="#13294b">
+    <ellipse cx="270" cy="210" rx="140" ry="58"/>
+    <ellipse cx="270" cy="190" rx="112" ry="46"/>
+    <ellipse cx="270" cy="172" rx="84" ry="34"/>
+  </g>
+  <ellipse cx="270" cy="200" rx="126" ry="52" fill="none" stroke="#f0883e" stroke-width="7"/>
+  <rect x="380" y="248" width="150" height="26" rx="13" fill="#13294b"/>
+  <rect x="380" y="252" width="150" height="8" rx="4" fill="#f0883e"/>
+</svg>
