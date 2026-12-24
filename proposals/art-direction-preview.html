@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JINCHENG — Art Direction Palette Comparator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e3d9;--ink:#1e2b24;--line:#cbc3b4;--muted:#646b63}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+.bar{position:sticky;top:0;z-index:20;background:#f6f2ea;border-bottom:1px solid var(--line);padding:14px 24px}
+.bar-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.title{font-family:'Instrument Serif',Georgia,serif;font-size:26px;font-weight:400;letter-spacing:-.01em;margin-right:auto}
+.title small{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-top:2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;cursor:pointer;
+  display:flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:10px;
+  letter-spacing:.06em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sw{display:inline-flex;height:16px;width:32px;border:1px solid rgba(0,0,0,.14)}
+.sw i{flex:1;display:block}
+.copy{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:9px 13px;cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.copy:hover{background:var(--ink);color:#fff}
+.stage{max-width:1440px;margin:20px auto 40px;padding:0 24px}
+.stage-note{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stage-note b{color:var(--ink);font-weight:600}
+iframe{width:100%;height:2300px;border:1px solid var(--line);background:#fff;display:block}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="title">Art Direction <small>JINCHENG · Live Homepage / 5 Palettes</small></div>
+  <div class="opts" id="opts"></div>
+  <button class="copy" id="copy">Copy CSS</button>
+</div></div>
+<div class="stage">
+  <div class="stage-note"><span id="desc"></span><span>Live site · click a swatch to switch</span></div>
+  <iframe id="frame" src="../index.html" title="JINCHENG homepage preview"></iframe>
+</div>
+<script>
+var THEMES={
+  terracotta:{
+    name:'01 Terracotta Folio',desc:'Limestone paper + pine-soot ink + terracotta — architectural folio, warm and grounded.',
+    ink:'#1e2b24','ink-2':'#2a3b31','deep':'#14201a','paper':'#f1ece3',
+    accent:'#c85a3b','accent-d':'#a33f24','accent-l':'#f2a88e',
+    text:'#232b26','muted':'#5a635b','line':'#d6cfc2'
+  },
+  cobalt:{
+    name:'02 Cobalt & Ochre',desc:'Deep cobalt + raw ochre — gallery poster, Bauhaus colour structure, high recognition.',
+    ink:'#10264a','ink-2':'#19355f','deep':'#0a1830','paper':'#f0ede5',
+    accent:'#c98a1c','accent-d':'#80540a','accent-l':'#f0c36b',
+    text:'#1d2634','muted':'#5c646c','line':'#d5d0c4'
+  },
+  burgundy:{
+    name:'03 Burgundy Atelier',desc:'Oxblood burgundy + champagne bronze — collector catalogue, quiet luxury.',
+    ink:'#3d1b25','ink-2':'#4f2632','deep':'#271019','paper':'#f3eee8',
+    accent:'#b9834b','accent-d':'#835426','accent-l':'#e8c39a',
+    text:'#2a1f22','muted':'#6d6163','line':'#ddd4c9'
+  },
+  swiss:{
+    name:'04 Swiss Signal',desc:'Charcoal black + signal vermilion — Swiss International Typographic Style, sharpest contrast.',
+    ink:'#141414','ink-2':'#242424','deep':'#0c0c0c','paper':'#f2f1ec',
+    accent:'#dc4a22','accent-d':'#a83415','accent-l':'#ff8a66',
+    text:'#1c1c1c','muted':'#5e5e5a','line':'#d8d6cf'
+  },
+  vermilion:{
+    name:'05 Ink Vermilion',desc:'Blue-black ink + cinnabar red — editorial magazine, sharper than terracotta.',
+    ink:'#18212b','ink-2':'#24313f','deep':'#10171f','paper':'#ede9e0',
+    accent:'#d1442e','accent-d':'#9f2e1d','accent-l':'#f39c82',
+    text:'#1e262e','muted':'#5d666e','line':'#d2cdc2'
+  }
+};
+var current='terracotta';
+var frame=document.getElementById('frame'), opts=document.getElementById('opts');
+function cssFor(t){
+  return ':root{'+
+    '--ed-ink:'+t.ink+';--ed-ink-2:'+t['ink-2']+';--ed-deep:'+t.deep+';--ed-paper:'+t.paper+';'+
+    '--ed-accent:'+t.accent+';--ed-accent-d:'+t['accent-d']+';--ed-accent-l:'+t['accent-l']+';'+
+    '--ed-text:'+t.text+';--ed-muted:'+t.muted+';--ed-line:'+t.line+';}'+
+    'a{text-decoration-color:'+t['accent-d']+'66}';
+}
+function apply(key){
+  current=key; var t=THEMES[key];
+  var d=frame.contentDocument;
+  if(d&&d.documentElement){
+    var st=d.getElementById('art-theme');
+    if(!st){st=d.createElement('style');st.id='art-theme';d.head.appendChild(st)}
+    st.textContent=cssFor(t);
+  }
+  document.getElementById('desc').innerHTML='<b>'+t.name+'</b> — '+t.desc;
+  Array.prototype.forEach.call(opts.children,function(b){
+    b.setAttribute('aria-pressed',b.dataset.key===key?'true':'false');
+  });
+  try{localStorage.setItem('art-theme',key)}catch(e){}
+}
+Object.keys(THEMES).forEach(function(k){
+  var t=THEMES[k], b=document.createElement('button');
+  b.className='opt';b.dataset.key=k;
+  b.innerHTML='<span class="sw"><i style="background:'+t.ink+'"></i><i style="background:'+t.accent+'"></i><i style="background:'+t.paper+'"></i></span>'+t.name;
+  b.onclick=function(){apply(k)};
+  opts.appendChild(b);
+});
+frame.addEventListener('load',function(){apply(current)});
+document.getElementById('copy').onclick=function(){
+  var t=THEMES[current];
+  var txt=':root{\n  --ed-ink:'+t.ink+';\n  --ed-ink-2:'+t['ink-2']+';\n  --ed-deep:'+t.deep+';\n  --ed-paper:'+t.paper+';\n  --ed-accent:'+t.accent+';\n  --ed-accent-d:'+t['accent-d']+';\n  --ed-accent-l:'+t['accent-l']+';\n  --ed-text:'+t.text+';\n  --ed-muted:'+t.muted+';\n  --ed-line:'+t.line+';\n}';
+  navigator.clipboard.writeText(txt).then(function(){
+    var c=document.getElementById('copy');c.textContent='Copied ✓';
+    setTimeout(function(){c.textContent='Copy CSS'},1400);
+  });
+};
+var q=new URLSearchParams(location.search).get('theme');
+if(q&&THEMES[q])current=q;
+else try{var saved=localStorage.getItem('art-theme');if(saved&&THEMES[saved])current=saved}catch(e){}
+</script>
+</body>
+</html>

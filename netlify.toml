@@ -1,4 +1,4 @@
-# SelectEquip Electrical — static site config for Netlify
+# JINCHENG — static site config for Netlify
 [build]
   publish = "."
   command = ""

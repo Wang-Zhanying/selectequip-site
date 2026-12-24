@@ -155,7 +155,6 @@ for cat, meta in CAT_META.items():
       </div>
       <p class="scard-blurb">{meta['blurb']}</p>
       <div class="scard-row"><span class="scard-label">Coverage</span><span class="scard-val">{len(a['prov'])} provinces / municipalities</span></div>
-      <div class="scard-row"><span class="scard-label">Price band</span><span class="scard-val">{fmt_price(a['pmin'], a['pmax'])}</span></div>
       <div class="scard-section"><span class="scard-label">Certifications</span><div class="region-line">{cert_chips}</div></div>
       <div class="scard-section"><span class="scard-label">Export regions</span><div class="region-line">{reg_chips}</div></div>
       <div class="scard-section"><span class="scard-label">Typical MOQ</span><div class="region-line">{moq_chips}</div></div>

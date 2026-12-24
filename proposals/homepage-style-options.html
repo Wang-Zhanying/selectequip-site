@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JINCHENG — Homepage Copy &amp; Colour Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --p:#006a77; --pm:#00535e; --pd:#003f47;
+  --a:#8ce8f8; --bright:#2ac4ea;
+  --tint:#eefbfa; --line:#d8e8ea;
+  --ink:#32373c; --muted:#5c6a70;
+  --glow:rgba(42,196,234,.22);
+  --radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+h1,h2,h3,h4{font-family:'Lato','Open Sans',Arial,sans-serif;letter-spacing:-.2px;margin:0}
+a{text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- control panel (Chinese, for review only) ---------- */
+.ctrl{position:sticky;top:0;z-index:100;background:#161b22;color:#e6edf3;border-bottom:1px solid #30363d;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+.ctrl-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+.ctrl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctrl-label{font-size:12px;color:#8b949e;font-weight:700;letter-spacing:.5px;margin-right:4px}
+.cbtn,.vbtn{display:inline-flex;align-items:center;gap:7px;background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+.cbtn:hover,.vbtn:hover{border-color:#8b949e}
+.cbtn.on,.vbtn.on{background:#e6edf3;color:#161b22;border-color:#e6edf3;font-weight:700}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(255,255,255,.3)}
+.ctrl-act{margin-left:auto;display:flex;gap:8px}
+.abtn{background:#238636;color:#fff;border:1px solid #2ea043;border-radius:7px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;font-weight:600}
+.abtn:hover{background:#2ea043}
+.hexbar{background:#0d1117;border-top:1px solid #30363d;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#8b949e}
+.hexbar .wrap{padding:7px 24px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.hexbar b{color:#e6edf3;font-weight:600}
+
+/* ---------- site preview ---------- */
+.topbar{background:var(--p);color:#eaf6f8;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;flex-wrap:wrap}
+.topbar a{color:#fff;font-weight:600}
+header{position:sticky;top:104px;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--p);font-size:20px;font-weight:900;letter-spacing:.4px}
+.brand em{display:block;font-style:normal;font-weight:600;font-size:10px;letter-spacing:.9px;opacity:.85;line-height:1}
+.brand img{width:38px;height:38px;border-radius:8px;background:var(--p);padding:3px}
+.nav-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:#465960;font-weight:600;font-size:14px}
+.nav-links a.li{color:var(--p);font-weight:700}
+.btn{display:inline-flex;align-items:center;background:var(--p);color:#fff;font-weight:700;padding:11px 20px;border-radius:6px;font-size:14px;transition:.2s}
+.btn:hover{background:var(--pm)}
+.hero{background:linear-gradient(145deg,var(--p) 0%,var(--pd) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-160px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:74px 0 80px;position:relative;z-index:2}
+.tag{display:inline-flex;background:rgba(255,255,255,.12);color:var(--a);border:1px solid rgba(255,255,255,.28);padding:6px 13px;border-radius:30px;font-size:12.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-size:46px;line-height:1.14;font-weight:900;letter-spacing:-.5px;margin-bottom:18px}
+.hero h1 span{color:var(--a)}
+.hero p.lead{font-size:17px;color:#d8eef1;max-width:520px;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-cta .btn{background:var(--a);color:var(--pd);font-weight:800}
+.hero-cta .btn:hover{filter:brightness(1.06)}
+.hero-cta .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.hero-stats{display:flex;gap:34px;margin-top:36px}
+.hero-stats b{display:block;font-size:26px;font-weight:800;color:var(--a)}
+.hero-stats small{color:#c4e5ea;font-size:13px}
+.hero-photo{width:100%;max-width:460px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 20px 45px rgba(0,0,0,.35);position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.trust{background:var(--tint);color:var(--p);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 24px;font-size:13.5px;font-weight:600}
+.trust b{color:var(--p)}
+.block{padding:76px 0}
+.sec-head{margin-bottom:32px}
+.sec-head .kicker{color:var(--p);font-weight:800;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase}
+.sec-head h2{font-size:32px;font-weight:900;color:var(--pd);margin:10px 0 10px;letter-spacing:-.4px}
+.sec-head p{color:var(--muted);margin:0;max-width:680px;font-size:15px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why-item{background:#fff;border:1px solid var(--line);border-top:3px solid var(--bright);border-radius:var(--radius);padding:28px 26px}
+.why-item .n{font-size:12.5px;font-weight:800;color:var(--p);letter-spacing:1.2px;text-transform:uppercase}
+.why-item h3{color:var(--pd);font-size:20px;font-weight:800;margin:10px 0 10px}
+.why-item p{color:var(--muted);font-size:15px;margin:0}
+.why-item .more{display:inline-block;margin-top:14px;color:var(--p);font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;text-decoration:underline;text-decoration-color:var(--line)}
+.alt{background:var(--tint)}
+.cta-band{background:linear-gradient(145deg,var(--p),var(--pd));color:#fff;text-align:center;padding:62px 0}
+.cta-band h2{font-size:30px;font-weight:900;margin-bottom:12px}
+.cta-band p{color:#d8eef1;margin:0 auto 24px;max-width:560px}
+.cta-band .btn{background:var(--a);color:var(--pd);font-weight:900;padding:14px 28px;font-size:16px}
+footer{background:var(--pd);color:#c4e5ea;padding:36px 0;font-size:13.5px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot .brand{color:#fff;font-size:18px}
+.foot .brand em{color:var(--a)}
+.foot a{color:#fff;margin-left:16px;font-size:13px}
+.pill-note{display:inline-block;margin-top:10px;background:rgba(0,0,0,.04);border:1px solid var(--line);border-radius:5px;padding:3px 9px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+@media(max-width:900px){.nav-links{display:none}.hero-grid{grid-template-columns:1fr}.hero-art{display:none}.why-grid{grid-template-columns:1fr}.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+
+<div class="ctrl">
+  <div class="ctrl-in">
+    <div class="ctrl-row" id="themeBtns"><span class="ctrl-label">配色方案</span></div>
+    <div class="ctrl-row" id="copyBtns"><span class="ctrl-label">三栏文案</span></div>
+    <div class="ctrl-act">
+      <button class="abtn" type="button" id="copyCss">复制配色 CSS</button>
+      <button class="abtn" type="button" id="copyHtml">复制三栏 HTML</button>
+    </div>
+  </div>
+  <div class="hexbar"><div class="wrap" id="hexInfo"></div></div>
+</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Engineer-led Electrical Equipment Sourcing · Shanghai, China</span>
+    <span>Email <a href="mailto:ivy.wang@xinccs.cn">ivy.wang@xinccs.cn</a> · Tel <a href="tel:+8615000266287">+86 150 0026 6287</a></span>
+  </div>
+</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo-jincheng-gold.svg" alt="JINCHENG">
+      <span>JINCHENG<em>INTERNATIONAL TRADE</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../products/index.html">Products</a><a href="../services/index.html">Services</a>
+      <a href="../solutions/index.html">Solutions</a><a href="../library/index.html">Technical Library</a>
+      <a href="../manufacturers.html">Suppliers</a><a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a><a class="li" href="https://www.linkedin.com/in/zhanying-wang-7b1a05401/">LinkedIn</a>
+    </nav>
+    <a class="btn" href="https://wa.me/8615000266287">Get a Quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">● 10+ yr senior engineers · Directly sourced</span>
+      <h1>Selected Electrical Equipment, <span>Delivered.</span></h1>
+      <p class="lead">A procurement team built by senior electrical engineers with 10+ years of field experience. We select, verify, and source the right gear — so you never gamble on specs or suppliers.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://wa.me/8615000266287">Request a Quote on WhatsApp</a>
+        <a class="btn ghost" href="../products/index.html">Browse Products</a>
+        <a class="btn ghost" href="../rfq-brief.html">Free RFQ Brief ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,254</b><small>Factory database</small></div>
+        <div><b>68</b><small>A-grade vetted</small></div>
+        <div><b>48h</b><small>Quote response</small></div>
+        <div><b>100%</b><small>Engineer-checked</small></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-photo">
+        <img src="../assets/images/real/real_mv_switchgear_lineup.webp" alt="MV switchgear assembly line">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust"><div class="wrap">
+  <span>✓ <b>Spec-verified</b> before shipping</span>
+  <span>✓ <b>Direct</b> manufacturer sourcing</span>
+  <span>✓ <b>10+ yrs</b> senior engineers</span>
+  <span>✓ <b>48h</b> quote turnaround</span>
+</div></div>
+
+<!-- THREE-COLUMN SECTION (switchable) -->
+<section class="block" id="threeCol">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker" id="cKicker"></div>
+      <h2 id="cTitle"></h2>
+      <p id="cSub"></p>
+    </div>
+    <div class="why-grid" id="cGrid"></div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Why JINCHENG</div>
+      <h2>Procurement without the guesswork</h2>
+      <p>Senior means accountable. You talk to engineers, not a sales queue.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><div class="n">01</div><h3>Engineer-vetted</h3><p>Every item is checked against your electrical specs and standards before it ships — no surprises on site.</p></div>
+      <div class="why-item"><div class="n">02</div><h3>Direct sourcing</h3><p>We go straight to verified manufacturers, cutting middlemen markups and lead-time risk.</p></div>
+      <div class="why-item"><div class="n">03</div><h3>Free consulting</h3><p>Not sure what fits? Get straightforward equipment advice at no cost — like talking to your own engineer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Ready to source with engineers, not salespeople?</h2>
+    <p>Send your single-line diagram or equipment list. Our senior engineers will review it and return a shortlist within 48 hours.</p>
+    <a class="btn" href="https://wa.me/8615000266287">Start on WhatsApp</a>
+  </div>
+</section>
+<footer><div class="wrap foot">
+  <div class="brand">JINCHENG<em>INTERNATIONAL TRADE</em></div>
+  <div><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="#top">Back to top</a></div>
+</div></footer>
+
+<script>
+const THEMES = {
+  teal: {name:'1 深青 / 亮青（当前）', p:'#006a77', pm:'#00535e', pd:'#003f47', a:'#8ce8f8', bright:'#2ac4ea', tint:'#eefbfa', line:'#d8e8ea', ink:'#32373c', muted:'#5c6a70', glow:'rgba(42,196,234,.22)'},
+  navy: {name:'2 工业深蓝 / 琥珀金', p:'#143a5c', pm:'#0e2c47', pd:'#0a2238', a:'#f5bd6a', bright:'#e8a13c', tint:'#f3f7fb', line:'#d9e2ec', ink:'#24313d', muted:'#566574', glow:'rgba(245,189,106,.20)'},
+  graphite: {name:'3 石墨灰 / 电光蓝', p:'#1c2a39', pm:'#172331', pd:'#101a24', a:'#7fb4ff', bright:'#3b82f6', tint:'#f1f5f9', line:'#d9e1e8', ink:'#2b3642', muted:'#5c6a78', glow:'rgba(127,180,255,.20)'},
+  forest: {name:'4 深松绿 / 铜橙', p:'#14453d', pm:'#0f3730', pd:'#0b2d27', a:'#f0b183', bright:'#d97e45', tint:'#f1f8f5', line:'#d5e6df', ink:'#263a35', muted:'#5a6d66', glow:'rgba(240,177,131,.20)'},
+  indigo: {name:'5 皇家靛蓝 / 薄荷', p:'#2b3582', pm:'#232c70', pd:'#1a2160', a:'#8ee6dc', bright:'#4fd1c5', tint:'#f4f5fc', line:'#dcdff0', ink:'#2f3550', muted:'#5d647e', glow:'rgba(142,230,220,.20)'}
+};
+
+const COPIES = {
+  current: {
+    name:'当前版 · Linc 口吻',
+    kicker:'How We Work',
+    title:'Transparency, reliability, speedy communication',
+    sub:'',
+    cols:[
+      {n:'WE HELP OUT WITH', h:'End-to-end purchasing', p:'Supplier sourcing · evaluations · technical discussions · business negotiations · order handling · quality control · logistics · supplier development.', l:'Read more →', href:'services/index.html'},
+      {n:'WHY CHOOSE US', h:'Your team in China', p:'Act as your outsourced supply chain management team — senior electrical engineers who understand the equipment, not a sales queue.', l:'Read more →', href:'about.html'},
+      {n:'CORE VALUES', h:'Shared by every supplier', p:'Transparency, reliability and fast, direct communication are required of every factory in our 1,254-strong partner database.', l:'Read more →', href:'manufacturers.html'}
+    ]
+  },
+  versionA: {
+    name:'A 版 · 工程师严谨型',
+    kicker:'Engineering-Led Sourcing',
+    title:'Specifications you can defend, factories you can audit',
+    sub:'Every recommendation is backed by standards review and test evidence — not a catalogue price list.',
+    cols:[
+      {n:'01 · SPEC CONTROL', h:'Right gear, first time', p:'Single-line diagrams, IEC / UL alignment and type-test review before RFQ. We resolve mismatches on paper, not on site.', l:'See technical process →', href:'services/index.html'},
+      {n:'02 · FACTORY VERIFICATION', h:'Verified before we quote', p:'Production lines, test benches and export records checked on site or by live video. Only A-grade factories enter your shortlist.', l:'How we audit →', href:'services/value-added.html'},
+      {n:'03 · INSPECTION & FAT', h:'Evidence in every shipment', p:'Witnessed FAT, 1-by-1 inspection and a photo / report pack tied to your PO — every deliverable traceable.', l:'Quality control →', href:'services/value-added.html'}
+    ]
+  },
+  versionB: {
+    name:'B 版 · 买家成果型',
+    kicker:'One Team, Zero Runaround',
+    title:'One partner for every box on your project list',
+    sub:'From a single spare part to a multi-package substation order, one engineer-led desk handles China for you.',
+    cols:[
+      {n:'01 · ONE POINT OF CONTACT', h:'Your buying desk in China', p:'Ask once and get one accountable answer across multiple factories — no chasing suppliers, no language gaps, no extra markup layer.', l:'See how we work →', href:'services/index.html'},
+      {n:'02 · CONSOLIDATED DELIVERY', h:'Fewer shipments, fewer delays', p:'We stage, inspect and combine multi-supplier orders into one shipment with complete export and certificate documents.', l:'Solutions by project →', href:'solutions/index.html'},
+      {n:'03 · COMMERCIAL PROTECTION', h:'Clear terms, no surprises', p:'Transparent quotes, milestone updates and after-delivery spare-parts support — backed by engineers who stay with the project.', l:'Meet the team →', href:'about.html'}
+    ]
+  }
+};
+
+let curTheme='teal', curCopy='current';
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function applyTheme(k){
+  curTheme=k; const t=THEMES[k]; const r=document.documentElement.style;
+  ['p','pm','pd','a','bright','tint','line','ink','muted','glow'].forEach(v=>r.setProperty('--'+v,t[v]));
+  document.querySelectorAll('.cbtn').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.getElementById('hexInfo').innerHTML =
+    '<span><b>'+esc(t.name)+'</b></span>'+
+    '<span>主色 <b>'+t.p+'</b></span><span>深底 <b>'+t.pd+'</b></span>'+
+    '<span>强调 <b>'+t.a+'</b></span><span>浅底 <b>'+t.tint+'</b></span>'+
+    '<span>正文 <b>'+t.ink+'</b></span>';
+}
+function applyCopy(k){
+  curCopy=k; const c=COPIES[k];
+  document.getElementById('cKicker').textContent=c.kicker;
+  document.getElementById('cTitle').textContent=c.title;
+  document.getElementById('cSub').textContent=c.sub;
+  document.getElementById('cSub').style.display=c.sub?'block':'none';
+  document.getElementById('cGrid').innerHTML=c.cols.map(x=>
+    '<div class="why-item"><div class="n">'+esc(x.n)+'</div><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p>'+
+    '<a class="more" href="'+esc(x.href)+'">'+esc(x.l)+'</a></div>').join('');
+  document.querySelectorAll('.vbtn').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+}
+Object.keys(THEMES).forEach(k=>{
+  const t=THEMES[k]; const b=document.createElement('button');
+  b.type='button'; b.className='cbtn'; b.dataset.k=k;
+  b.innerHTML='<span class="dot" style="background:'+t.p+'"></span><span class="dot" style="background:'+t.a+'"></span>'+esc(t.name);
+  b.onclick=()=>applyTheme(k); document.getElementById('themeBtns').appendChild(b);
+});
+Object.keys(COPIES).forEach(k=>{
+  const b=document.createElement('button');
+  b.type='button'; b.className='vbtn'; b.dataset.k=k; b.textContent=COPIES[k].name;
+  b.onclick=()=>applyCopy(k); document.getElementById('copyBtns').appendChild(b);
+});
+document.getElementById('copyCss').onclick=()=>{
+  const t=THEMES[curTheme];
+  const css=':root{\n  --teal:'+t.p+'; --teal-d:'+t.pm+'; --teal-dd:'+t.pd+';\n'+
+    '  --cyan:'+t.bright+'; --cyan-txt:'+t.a+'; --mint:'+t.tint+';\n'+
+    '  --navy:'+t.p+'; --navy-2:'+t.pm+'; --navy-3:'+t.pd+';\n'+
+    '  --gold:'+t.a+'; --gold-d:'+t.bright+'; --gold-ink:'+t.p+'; --gold-l:'+t.tint+';\n'+
+    '  --orange:'+t.bright+'; --orange-d:'+t.pm+';\n'+
+    '  --light:'+t.tint+'; --cream:'+t.tint+'; --ink:'+t.ink+'; --muted:'+t.muted+'; --line:'+t.line+';\n}';
+  copy(css,'配色 CSS 已复制');
+};
+document.getElementById('copyHtml').onclick=()=>{
+  const c=COPIES[curCopy];
+  const html='<section class="block">\n  <div class="wrap">\n    <div class="sec-head">\n'+
+    '      <div class="kicker">'+c.kicker+'</div>\n      <h2>'+c.title+'</h2>\n'+
+    (c.sub?'      <p>'+c.sub+'</p>\n':'')+
+    '    </div>\n    <div class="why-grid">\n'+
+    c.cols.map(x=>'      <div class="why-item"><div class="n">'+esc(x.n)+'</div><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p><a class="more" href="'+x.href+'">'+esc(x.l)+'</a></div>').join('\n')+
+    '\n    </div>\n  </div>\n</section>';
+  copy(html,'三栏 HTML 已复制');
+};
+function copy(text,msg){
+  navigator.clipboard.writeText(text).then(()=>{
+    const b=document.getElementById('copyCss'); b.textContent='✓ '+msg;
+    setTimeout(()=>{b.textContent='复制配色 CSS'},1800);
+  }).catch(()=>alert(text));
+}
+const params=new URLSearchParams(location.search);
+applyTheme(THEMES[params.get('theme')]?params.get('theme'):'teal');
+applyCopy(COPIES[params.get('copy')]?params.get('copy'):'current');
+</script>
+</body>
+</html>

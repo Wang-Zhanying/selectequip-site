@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 214" width="300" height="214" role="img" aria-label="SelectEquip Electrical">
+  <title>SelectEquip Electrical — stacked logo</title>
+
+  <!-- MARK -->
+  <rect x="110" y="0" width="80" height="80" rx="19" fill="#13294b"/>
+  <text x="148" y="57" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="37" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-1.5">SE</text>
+  <rect x="162" y="52" width="30" height="30" rx="9" fill="#f0883e"/>
+  <path d="M178.6 59.5 L172.5 68.2 L176.4 68.2 L174.9 74.4 L181.6 65.2 L177.6 65.2 Z" fill="#ffffff"/>
+
+  <!-- WORDMARK -->
+  <text x="150" y="137" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.8" text-anchor="middle">
+    <tspan fill="#13294b">SELECT</tspan><tspan fill="#f0883e">EQUIP</tspan>
+  </text>
+
+  <!-- SUBLINE -->
+  <text x="150" y="166" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#13294b" fill-opacity="0.72" letter-spacing="4.2" text-anchor="middle">ELECTRICAL SOURCING</text>
+
+  <!-- RULE -->
+  <rect x="86" y="188" width="128" height="3" rx="1.5" fill="#f0883e"/>
+</svg>

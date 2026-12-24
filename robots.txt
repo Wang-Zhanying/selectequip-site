@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /assets/rfq-brief.html
+Disallow: /index的副本.html
+Disallow: /rfq-brief-thanks.html
+
+Sitemap: https://selectequip-site.netlify.app/sitemap.xml

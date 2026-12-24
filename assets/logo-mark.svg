@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="SelectEquip Electrical mark">
+  <title>SelectEquip Electrical — icon mark</title>
+  <rect width="240" height="240" rx="54" fill="#13294b"/>
+  <rect x="15" y="15" width="210" height="210" rx="43" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <text x="116" y="150" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-5">SE</text>
+  <rect x="152" y="158" width="68" height="68" rx="20" fill="#f0883e"/>
+  <path d="M192.5 176 L179 196 L188 196 L184.5 210 L203 189 L194 189 Z" fill="#ffffff"/>
+</svg>
